@@ -785,6 +785,7 @@ static int luv_random(lua_State* L) {
 
     uv_random_t* req = (uv_random_t*)lua_newuserdata(L, uv_req_size(UV_RANDOM));
     req->data = luv_setup_req(L, ctx, cb_ref);
+    if (!req->data) return luaL_error(L, "failed to allocate");
     ((luv_req_t*)req->data)->req_ref = buf_ref;
 
     int ret = uv_random(ctx->loop, req, buf, buflen, flags, luv_random_cb);

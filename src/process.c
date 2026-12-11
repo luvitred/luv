@@ -283,6 +283,7 @@ static int luv_spawn(lua_State* L) {
   lua_settop(L, 3);
 
   handle = (uv_process_t*)luv_newuserdata(L, uv_handle_size(UV_PROCESS));
+  if (!handle) return luaL_error(L, "failed to allocate");
   handle->type = UV_PROCESS;
   handle->data = luv_setup_handle(L, ctx);
 
