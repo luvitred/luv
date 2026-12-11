@@ -244,6 +244,7 @@ endif()
 list(APPEND ACTIVE_TARGETS "test")
 
 foreach(TARGET_NAME ${ACTIVE_TARGETS})
+  set_target_properties(${TARGET_NAME} PROPERTIES C_STANDARD 99 C_EXTENSIONS ON)
   if(WIN32 OR CYGWIN)
     if (LUA)
       target_link_libraries(${TARGET_NAME} ${LIBUV_LIBRARIES} ${LUA_LIBRARIES})
